@@ -1,0 +1,38 @@
+# ---- Secrets (NEVER commit) ----
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.local
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+backend/.venv/
+backend/.deps/
+.pytest_cache/
+
+# ---- Node ----
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# ---- Runtime artifacts / generated ----
+*.log
+backend/audit.log
+backend/audit.anchor
+backend/governance_state.db
+backend/attest_out/
+backend/enclave_out/
+tmp/
+backend/tmp_*.py
+
+# ---- OS / editor / office temp ----
+.DS_Store
+Thumbs.db
+.vscode/
+~$*
+*.tmp

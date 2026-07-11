@@ -1,0 +1,24 @@
+{
+  "include": [
+    "backend"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "backend/.deps",
+    "backend/.venv",
+    "backend/attest_out",
+    "backend/enclave_out"
+  ],
+  "ignore": [
+    "backend/.deps/**"
+  ],
+  "executionEnvironments": [
+    {
+      "root": "backend",
+      "venvPath": "backend",
+      "venv": ".venv",
+      "pythonVersion": "3.12"
+    }
+  ]
+}

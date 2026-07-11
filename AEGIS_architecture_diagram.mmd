@@ -1,0 +1,88 @@
+flowchart LR
+  subgraph SIGNAL["Signal Plane"]
+    MET["Infra Metrics<br/>Prometheus, CloudWatch"]
+    LOG["Logs and Traces<br/>OpenTelemetry, ELK"]
+    EVT["Tickets and Alerts<br/>ServiceNow, PagerDuty"]
+  end
+
+  subgraph AGENTS["Multi-Agent Operations Plane"]
+    OBS["Observer Agent<br/>Detect and classify"]
+    DIA["Diagnostician Agent<br/>Root cause analysis"]
+    STR["Strategist Agent<br/>Generate remediations"]
+    REM["Remediator Agent<br/>Execute approved actions"]
+    COM["Communicator Agent<br/>Human updates and closure"]
+    BUS["A2A + MCP Message Bus"]
+  end
+
+  subgraph GOV["Governance and Authorization Plane (AEGIS Core)"]
+    PEP["Policy Enforcement Point"]
+    PDP["Policy Decision Agent<br/>PERMIT / DENY / CONSENT_NEEDED"]
+    BRG["Blast Radius Guard"]
+    RSK["Risk Engine"]
+    CSG["Consent Gateway<br/>CAB / SRE Approval"]
+    CRD["JIT Credential Broker"]
+    AUD["Immutable Audit Trail"]
+    PST["Policy Store (OPA/Cedar)"]
+  end
+
+  subgraph EXEC["Execution Plane"]
+    ORC["Workflow Orchestrator<br/>Temporal or Argo"]
+    ADP["Action Adapters<br/>Kubernetes, Terraform, Ansible, SQL, Cloud APIs"]
+    VRF["Verifier<br/>SLO and health checks"]
+    RBK["Rollback Engine"]
+  end
+
+  subgraph DATA["Data and Knowledge Plane"]
+    CMDB["CMDB and Service Topology"]
+    KB["Runbooks and SOPs"]
+    HIS["Incident History and Known Errors"]
+  end
+
+  subgraph HUMAN["Human Control Plane"]
+    NOC["NOC/SRE Console"]
+    CAB["Change Manager / Approver"]
+    CHAT["Slack/Teams/Email"]
+  end
+
+  MET --> OBS
+  LOG --> OBS
+  EVT --> OBS
+
+  OBS --> BUS
+  BUS --> DIA
+  DIA --> BUS
+  BUS --> STR
+  STR --> PEP
+
+  PEP --> PDP
+  PEP --> BRG
+  PEP --> RSK
+  PDP --> PST
+  BRG --> CMDB
+  DIA --> KB
+  DIA --> HIS
+
+  PDP -->|DENY| COM
+  PEP -->|CONSENT_NEEDED| CSG
+  CSG --> NOC
+  CSG --> CAB
+  CAB -->|Approved| PEP
+  CAB -->|Rejected| COM
+
+  PEP -->|PERMIT| CRD
+  CRD --> ORC
+  ORC --> ADP
+  ADP --> REM
+  REM --> VRF
+  VRF -->|Fail| RBK
+  RBK --> COM
+  VRF -->|Pass| COM
+  COM --> CHAT
+
+  OBS --> AUD
+  DIA --> AUD
+  STR --> AUD
+  PEP --> AUD
+  ORC --> AUD
+  REM --> AUD
+  COM --> AUD

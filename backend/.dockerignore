@@ -1,0 +1,15 @@
+.venv/
+.venv-verify/
+.deps/
+**/__pycache__/
+*.pyc
+*.pyo
+# Runtime state — never bake into the image (persisted via the /data volume).
+*.db
+audit.log
+audit.anchor
+enclave_out/
+tools/enclave_out/
+.env
+.env.*
+server.log

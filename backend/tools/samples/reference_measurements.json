@@ -1,0 +1,42 @@
+{
+  "updated_at": "2026-07-06T17:45:19Z",
+  "source": "sample known-good registry (replace with your build outputs)",
+  "boot_chain": {
+    "firmware": [
+      "b4c27708df6c0676f33b54b914ddc9d4e29612c78cce10a4dd535d9f3e4bbde9"
+    ],
+    "bootloader": [
+      "bef7d4dc13b7b55c5582a0d69a38f1f97a3a8551fec42973eee2f1e308b0345c"
+    ],
+    "kernel": [
+      "6ab9f1eb8f7d3388f4f9d586f66e99fd54080df2c446f0e58668b09c08a16dd0"
+    ],
+    "kernel_cmdline": [
+      "c4d60043bafec991ba19ecde7ea712761875d64a65a217de0324e49dcce6b22e"
+    ],
+    "initramfs": [
+      "f191fdfc7445fab359ad6f9358104b409f9498781f470d2c9857f7fb0d8c20b9"
+    ]
+  },
+  "app_binary": [
+    "bc6eb346a2577d08a18961a17d150da5b324b2649c5596245efc2c07f48b0f8e"
+  ],
+  "gpu_measurement": [
+    "6ec8402a758540f4944f613d10282bbec32a5eeb697f5269cd4ca21a599fe2b2"
+  ],
+  "gpu_signers": [
+    "nvidia-cc-signer"
+  ],
+  "gpu_devices": [
+    {
+      "device_id": "nvidia-discrete",
+      "provider": "nvidia-cc",
+      "measurements": [
+        "6ec8402a758540f4944f613d10282bbec32a5eeb697f5269cd4ca21a599fe2b2"
+      ],
+      "signers": [
+        "nvidia-cc-signer"
+      ]
+    }
+  ]
+}

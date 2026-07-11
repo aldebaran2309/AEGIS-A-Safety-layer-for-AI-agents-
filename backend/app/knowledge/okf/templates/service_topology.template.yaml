@@ -1,0 +1,27 @@
+template: service_topology
+required_fields:
+  - id
+  - title
+  - service_id
+  - environment
+  - criticality
+  - owner
+  - trust_level
+  - source
+  - updated_at
+example_frontmatter:
+  type: service_topology
+  id: service.example-api
+  title: Example API Service
+  service_id: example-api
+  environment: production
+  criticality: critical
+  owner: platform-team
+  trust_level: trusted_internal
+  source: manual_seed
+  updated_at: 2026-06-30T11:10:00Z
+body_sections:
+  - Service Summary
+  - Dependencies
+  - Metrics
+  - Operational Notes

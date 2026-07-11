@@ -1,0 +1,24 @@
+template: policy_constraint
+required_fields:
+  - id
+  - title
+  - environment
+  - owner
+  - trust_level
+  - source
+  - updated_at
+example_frontmatter:
+  type: policy_constraint
+  id: policy.prod.guardrails
+  title: Production Guardrails
+  environment: production
+  owner: CAB_or_SRE_Lead
+  trust_level: trusted_internal
+  source: manual_seed
+  updated_at: 2026-06-30T11:10:00Z
+body_sections:
+  - Purpose
+  - Hard Deny Rules
+  - Consent Rules
+  - Evidence Rules
+  - Failsafe Rules

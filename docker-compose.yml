@@ -1,0 +1,58 @@
+# AEGIS — backend (FastAPI) + frontend (nginx) for local/confidential-VM deploy.
+#
+#   cp .env.docker .env      # then edit secrets
+#   docker compose up --build
+#
+#   Frontend: http://localhost:8080     Backend: http://localhost:8002
+#
+# Defaults run in DEVELOPMENT mode so it starts without real attestation. For a
+# real TEE host set AEGIS_ENV=production and provide the attestation docs / KMS
+# config (see DEPLOY.md Tier 3) — production fails closed without them.
+
+services:
+  backend:
+    build: ./backend
+    image: aegis-backend:latest
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    environment:
+      AEGIS_ENV: "${AEGIS_ENV:-development}"
+      # Stable signing secrets so tokens survive restarts. CHANGE THESE.
+      AEGIS_JWT_SECRET: "${AEGIS_JWT_SECRET:?set AEGIS_JWT_SECRET in .env}"
+      AEGIS_JIT_SECRET: "${AEGIS_JIT_SECRET:?set AEGIS_JIT_SECRET in .env}"
+      # Durable state on the volume.
+      AEGIS_STATE_DB_PATH: "/data/governance_state.db"
+      # CORS: must include the frontend origin.
+      AEGIS_ALLOWED_ORIGINS: "${AEGIS_ALLOWED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}"
+      # Audit hardening on by default in the container.
+      AEGIS_AUDIT_ANCHOR_ENABLED: "true"
+      # Generate an agent-verified attestation bundle on start (chain is green
+      # out of the box) and keep it fresh. Set to "false", or provide real
+      # AEGIS_TEE_*_ATTESTATION_DOC, for production.
+      AEGIS_DEMO_ATTESTATION: "${AEGIS_DEMO_ATTESTATION:-true}"
+    volumes:
+      - aegis-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8002/api/health"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Baked into the bundle — the browser calls this URL directly.
+        VITE_API_BASE: "${VITE_API_BASE:-http://localhost:8002}"
+    image: aegis-frontend:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  aegis-data:

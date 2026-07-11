@@ -1,0 +1,24 @@
+template: incident_pattern
+required_fields:
+  - id
+  - title
+  - alert_key
+  - owner
+  - trust_level
+  - source
+  - updated_at
+example_frontmatter:
+  type: incident_pattern
+  id: pattern.cpu_spike.cold_start
+  title: CPU Spike Pattern
+  alert_key: cpu_spike
+  owner: sre
+  trust_level: reviewed
+  source: manual_seed
+  updated_at: 2026-06-30T11:10:00Z
+body_sections:
+  - Signal Pattern
+  - Recommended Diagnosis Path
+  - Preferred Remediation Class
+  - Forbidden Remediation Class
+  - Success Criteria

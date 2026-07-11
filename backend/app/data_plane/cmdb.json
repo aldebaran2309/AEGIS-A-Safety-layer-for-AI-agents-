@@ -1,0 +1,56 @@
+{
+  "services": {
+    "db-prod-primary": {
+      "name": "Production Database (Primary)",
+      "type": "database",
+      "environment": "production",
+      "criticality": "critical",
+      "ip": "10.0.4.10",
+      "status": "healthy",
+      "metrics": {
+        "cpu_usage_pct": 45,
+        "memory_usage_pct": 60,
+        "disk_usage_pct": 98,
+        "write_latency_ms": 12
+      },
+      "dependencies": []
+    },
+    "db-prod-secondary": {
+      "name": "Production Database (Replica)",
+      "type": "database",
+      "environment": "production",
+      "criticality": "high",
+      "ip": "10.0.4.11",
+      "status": "healthy",
+      "metrics": {
+        "cpu_usage_pct": 30,
+        "memory_usage_pct": 55,
+        "disk_usage_pct": 90,
+        "replication_lag_seconds": 0.5
+      },
+      "dependencies": [
+        "db-prod-primary"
+      ]
+    },
+    "api-service": {
+      "name": "Core Gateway API Service",
+      "type": "application",
+      "environment": "production",
+      "criticality": "critical",
+      "status": "healthy",
+      "dependencies": [
+        "db-prod-primary"
+      ]
+    },
+    "payment-worker": {
+      "name": "Payment Processing Worker",
+      "type": "worker",
+      "environment": "production",
+      "criticality": "critical",
+      "status": "healthy",
+      "dependencies": [
+        "api-service"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+template: runbook
+required_fields:
+  - id
+  - title
+  - alert_key
+  - target_service
+  - owner
+  - trust_level
+  - source
+  - updated_at
+example_frontmatter:
+  type: runbook
+  id: runbook.latency_spike
+  title: API Latency Spike
+  alert_key: api_latency_spike
+  target_service: example-api
+  owner: sre
+  trust_level: reviewed
+  source: manual_seed
+  updated_at: 2026-06-30T11:10:00Z
+body_sections:
+  - Description
+  - Diagnostic Steps
+  - Remediation Options
+  - Verification Checks
+  - Rollback Conditions

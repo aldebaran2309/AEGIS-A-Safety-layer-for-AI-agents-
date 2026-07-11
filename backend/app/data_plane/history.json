@@ -1,0 +1,22 @@
+{
+  "past_incidents": [
+    {
+      "incident_id": "INC-88912",
+      "timestamp": "2026-05-15T08:30:00Z",
+      "alert": "db_capacity_critical",
+      "root_cause": "Retention growth exceeded standard thresholds under high write pressure.",
+      "remediation_taken": "Action B: Archive partitions and expand storage",
+      "outcome": "Resolved. Disk usage decreased to 74%. SLO met.",
+      "duration_minutes": 22
+    },
+    {
+      "incident_id": "INC-81720",
+      "timestamp": "2026-04-10T14:15:00Z",
+      "alert": "db_capacity_critical",
+      "root_cause": "Unchecked logging expansion in local table database.",
+      "remediation_taken": "Truncate log tables",
+      "outcome": "Resolved. Disk usage decreased to 80%.",
+      "duration_minutes": 15
+    }
+  ]
+}

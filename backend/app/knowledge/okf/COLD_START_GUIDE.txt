@@ -1,0 +1,40 @@
+AEGIS OKF Cold-Start Guide
+==========================
+
+Goal
+----
+Build useful governance and diagnosis behavior before historical incident data is available.
+
+How to Use This Scaffold
+------------------------
+1) Fill templates under templates/*.template.yaml with your real environment details.
+2) Convert approved templates into concept markdown files under concepts/.
+3) Keep required frontmatter fields present:
+   - type
+   - id
+   - title
+   - owner
+   - trust_level
+   - source
+   - updated_at
+4) Run OKF validation endpoint:
+   GET /api/okf/validate
+
+Minimum Manual Inputs Required
+-----------------------------
+- Top services (id, owner, environment, criticality, dependencies)
+- Top alert keys and runbook diagnostics
+- Allowed and forbidden remediation classes
+- Approval matrix by risk and blast radius
+- SLO targets and rollback criteria
+- Trust tier assignment for every knowledge source
+
+Recommended Trust Tiers
+-----------------------
+- trusted_internal: signed and approved by platform/SRE governance.
+- reviewed: human-reviewed but not formally signed.
+- untrusted: external, generated, or unreviewed. Never auto-permit from this tier.
+
+Operational Rule of Thumb
+-------------------------
+If evidence quality is uncertain, force CONSENT_NEEDED or DENY and require human approval.

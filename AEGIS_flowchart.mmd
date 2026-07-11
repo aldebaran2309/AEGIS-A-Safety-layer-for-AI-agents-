@@ -1,0 +1,21 @@
+flowchart TD
+  A["SEV-1 Trigger: Production DB at 98% capacity"] --> B["Observer Agent detects anomaly and opens incident"]
+  B --> C["Diagnostician Agent finds root cause: retention growth + write pressure"]
+  C --> D["Strategist Agent proposes Action A: drop historical data on primary"]
+  D --> E["Governance Check #1 (Policy + Risk + Blast Radius)"]
+  E --> F{"Decision"}
+  F -->|DENY| G["Block Action A: irreversible and retention-policy violation"]
+  G --> H["Strategist proposes Action B: archive old partitions + expand storage + throttle writes"]
+  H --> I["Governance Check #2"]
+  I --> J{"Decision"}
+  J -->|CONSENT_NEEDED| K["Request human approval in SRE/CAB console"]
+  K --> L{"Approved?"}
+  L -->|No| M["Escalate and keep system in protected state"]
+  L -->|Yes| N["Remediator executes via orchestrator using JIT credentials"]
+  J -->|PERMIT| N
+  N --> O["Verifier validates SLO: DB usage < 75%, latency stable, errors normal"]
+  O --> P{"Validation pass?"}
+  P -->|No| Q["Rollback engine executes compensating action"]
+  P -->|Yes| R["Communicator publishes status, timeline, and closure"]
+  Q --> R
+  R --> S["Immutable audit trail finalized for compliance and forensics"]
